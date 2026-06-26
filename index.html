@@ -1,0 +1,294 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>~*~ ZODIAC DATABOSS DEATHMATCH '99 ~*~</title>
+<style>
+  @keyframes blink { 50% { opacity: 0 } }
+  @keyframes mq { to { transform: translateX(-100%) } }
+  @keyframes rainbow { 0%{filter:hue-rotate(0)} 100%{filter:hue-rotate(360deg)} }
+  html,body{ margin:0; height:100%; overflow:hidden;
+    background:#1d0033; font-family:"Comic Sans MS","Chalkboard SE",cursive; }
+  #field{ position:fixed; inset:0; z-index:0; display:block; image-rendering:pixelated; }
+  .chrome{ position:fixed; z-index:5; pointer-events:none; }
+
+  /* floral neon header */
+  #hdr{ top:0; left:0; right:0; height:96px; text-align:center;
+    background:
+      repeating-linear-gradient(90deg,#ff00cc 0 14px,#00ffff 14px 28px,#ffff00 28px 42px) ,
+      #200; border-bottom:5px ridge #ff66ff;
+    box-shadow:0 4px 14px #000; overflow:hidden; }
+  #flowers{ font-size:30px; line-height:30px; letter-spacing:2px;
+    text-shadow:0 0 4px #fff; animation:rainbow 6s linear infinite; }
+  #title{ margin:0; font-family:"Impact","Arial Black",sans-serif; font-weight:900;
+    font-size:40px; letter-spacing:2px; color:#fff;
+    background:linear-gradient(#00ffff,#ff00ff 55%,#ffee00);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    text-shadow:3px 3px 0 #0000ff, 5px 5px 0 #ff0099, 0 0 16px #00ffff; }
+  #sub{ margin:0; color:#fffb00; font-weight:bold; font-size:13px; text-shadow:1px 1px 0 #c00; }
+
+  /* scrolling marquee */
+  #mq{ top:96px; left:0; right:0; background:#000; color:#0f0; font:bold 14px "Courier New",monospace;
+    border-bottom:3px double #0f0; white-space:nowrap; overflow:hidden; padding:3px 0; }
+  #mq span{ display:inline-block; padding-left:100%; animation:mq 26s linear infinite; }
+
+  /* kitsch badges */
+  .badge{ background:#000; border:3px outset #888; color:#fff; font-size:11px;
+    padding:4px 7px; text-align:center; box-shadow:2px 2px 0 #000; }
+  #b-uc{ bottom:10px; left:10px; background:#ffcc00; color:#000; border-color:#ff6600;
+    font-weight:bold; transform:rotate(-4deg); }
+  #b-net{ bottom:10px; right:10px; background:#000; color:#0ff; }
+  #b-hits{ top:140px; right:12px; background:#003; color:#0f0;
+    font-family:"Courier New",monospace; border:3px ridge #0f0; }
+  #b-ring{ bottom:54px; right:10px; background:#202; color:#f0f; transform:rotate(3deg); }
+  #b-mid{ top:140px; left:12px; background:#000; color:#ff0; transform:rotate(-3deg); }
+  .blink{ animation:blink 1s steps(1) infinite; }
+</style></head><body>
+<canvas id="field"></canvas>
+
+<div class="chrome" id="hdr">
+  <div id="flowers">&#127802;&#127801;&#127803;&#127799;&#128144;&#127797;&#127804;&#127801;&#127802;&#127800;&#127797;&#127803;&#127799;&#128144;&#127802;&#127801;&#127804;&#127800;&#127797;&#127803;</div>
+  <h1 id="title">&#10022; ZODIAC DATABOSS DEATHMATCH &#10022;</h1>
+  <p id="sub">~*~ 97 brave analysts vs. 32 undead Data Standards ~*~ &#128302; sign my guestbook! &#128302;</p>
+</div>
+<div class="chrome" id="mq"><span>&#9733;&#9733;&#9733; WELCOME 2 MY HOMEPAGE !!! &nbsp; this site is best viewed @ 800x600 in Netscape Navigator 4.0 &nbsp;|&nbsp; turn on ur MIDI &#127925; &nbsp;|&nbsp; the FIGHTERS attack their most-hated DATA STANDARD &nbsp;|&nbsp; coffee=jitter &nbsp; deepwork=attackrate &nbsp; meetings=speed &nbsp; seniority=opacity &nbsp;|&nbsp; NO ur the worst visualization &#9733;&#9733;&#9733; &nbsp;&nbsp;&nbsp;</span></div>
+
+<div class="chrome badge" id="b-uc">&#128679; UNDER CONSTRUCTION &#128679;</div>
+<div class="chrome badge" id="b-net">&#127760; Best viewed in <b class="blink">NETSCAPE</b></div>
+<div class="chrome badge" id="b-hits">&#128293; total strikes: <span id="hits">0</span></div>
+<div class="chrome badge" id="b-ring">&#9668; webring &#9658;</div>
+<div class="chrome badge" id="b-mid">&#127925; midi: now playing</div>
+
+<script>
+const ARCH = {"aries": {"animal": "Ram", "face": "F", "grid": ["................", "...ooo....ooo...", "..oh.ho..oh.ho..", "..oh.ho..oh.ho..", "..ohhho..ohhho..", "...ohhoooohho...", "....owwwwwwo....", "...owwwwwwwwo...", "...owkwwwwkwo...", "...owwwwwwwwo...", "...owwwRRwwwo...", "...oowwwwwwoo...", ".....oooooo.....", "......o..o......", "................", "................"], "palette": {".": null, "o": [32, 32, 42], "k": [20, 20, 24], "W": [245, 245, 245], "R": [210, 50, 50], "Y": [245, 210, 60], "w": [236, 227, 207], "h": [160, 125, 59]}}, "taurus": {"animal": "Bull", "face": "F", "grid": ["................", ".o..........o...", "ohho......ohho..", ".ohho....ohho...", "..obbbbbbbbo....", ".obbbbbbbbbbo...", ".obbkbbbbkbbo...", ".obbbbbbbbbbo...", ".obbbbRRbbbbo...", "..obbbbbbbbo....", "...obbbbbbo.....", "..obbbbbbbbo....", "..ob.obbo.bo....", "..oo.ooooo.o....", "..o....o..o.....", "................"], "palette": {".": null, "o": [32, 32, 42], "k": [20, 20, 24], "W": [245, 245, 245], "R": [210, 50, 50], "Y": [245, 210, 60], "b": [90, 70, 60], "h": [225, 225, 225]}}, "gemini": {"animal": "Twins", "face": "F", "grid": ["................", "...ooo..ooo.....", "..offo..offo....", "..ofko..ofko....", "..offo..offo....", "...oo....oo.....", "..ossso.ossso...", ".osssso.osssso..", ".osssso.osssso..", ".ossssoxossso...", "..ossso.ossso...", "..osso..osso....", "..oso....oso....", "..oo......oo....", "................", "................"], "palette": {".": null, "o": [32, 32, 42], "k": [20, 20, 24], "W": [245, 245, 245], "R": [210, 50, 50], "Y": [245, 210, 60], "s": [120, 180, 220], "f": [240, 205, 170]}}, "cancer": {"animal": "Crab", "face": "F", "grid": ["................", "..o..........o..", ".oro........oro.", "oro.o......o.oro", ".oro.o....o.oro.", "...orrrrrrrro...", "..orrrrrrrrrro..", "..orkrrrrrrkro..", "..orrrrrrrrrro..", "..orrrrRRrrrro..", "...orrrrrrrro...", "..o.o.o..o.o.o..", ".o..o.o..o.o..o.", "o...o.o..o.o...o", "................", "................"], "palette": {".": null, "o": [32, 32, 42], "k": [20, 20, 24], "W": [245, 245, 245], "R": [210, 50, 50], "Y": [245, 210, 60], "r": [220, 90, 70]}}, "leo": {"animal": "Lion", "face": "F", "grid": ["................", "....ommmmmo.....", "...ommmmmmmo....", "..ommffffmmmo...", "..omffffffmmo...", "..omfkffkffmo...", "..ommffffffmo...", "..ommffRRffmo...", "...ommffffmo....", "....ommmmmo.....", ".....offffo.....", "....offffffo....", "....of.of.of....", "....oo.oo.oo....", "................", "................"], "palette": {".": null, "o": [32, 32, 42], "k": [20, 20, 24], "W": [245, 245, 245], "R": [210, 50, 50], "Y": [245, 210, 60], "m": [190, 140, 60], "f": [225, 190, 120]}}, "virgo": {"animal": "Maiden", "face": "F", "grid": ["................", ".....ohhho......", "....ohhhhho.....", "....offffo......", "....ofkfko......", "....offffo......", ".....offo.......", "..o..oggo..o....", ".ogo.oggo.ogo...", ".oggoogggooggo..", "..oggggggggo....", "...oggggggo.....", "...oggggggo.....", "...ogo..ogo.....", "...oo....oo.....", "................"], "palette": {".": null, "o": [32, 32, 42], "k": [20, 20, 24], "W": [245, 245, 245], "R": [210, 50, 50], "Y": [245, 210, 60], "g": [200, 170, 210], "f": [240, 205, 170], "h": [120, 90, 60]}}, "libra": {"animal": "Scales", "face": "F", "grid": ["................", ".......o........", ".......o........", "..ooooooooooo...", "..o.o.....o.o...", "..o.o.....o.o...", ".opppo...opppo..", ".op.po...op.po..", ".oppppo.oppppo..", ".op.po...op.po..", "..ooo.....ooo...", ".......o........", ".....ogggo......", "....oggggo......", "....ooooooo.....", "................"], "palette": {".": null, "o": [32, 32, 42], "k": [20, 20, 24], "W": [245, 245, 245], "R": [210, 50, 50], "Y": [245, 210, 60], "g": [210, 180, 80], "p": [150, 150, 160]}}, "scorpio": {"animal": "Scorpion", "face": "R", "grid": ["................", ".............oo.", "...........osso.", "..........osRo..", ".........oso....", ".occ....osso....", "occco..ossso....", ".occosssssso....", "occosskssksso...", ".occosssssso....", "occco..ossso....", ".o.o.o.o.o.o....", "..o.o.o.o.o.....", "................", "................", "................"], "palette": {".": null, "o": [32, 32, 42], "k": [20, 20, 24], "W": [245, 245, 245], "R": [210, 50, 50], "Y": [245, 210, 60], "s": [110, 40, 60], "c": [150, 60, 80]}}, "sagittarius": {"animal": "Centaur", "face": "R", "grid": ["................", ".........aoo....", "........a.fo....", ".......a.offo...", "......a..ofo....", ".aaaaa...ofo....", ".....o..ooboo...", "....obbbbbbbo...", "...obbbbbbbbbo..", "...obbbbbbbbbo..", "...obbbbbbbbbo..", "...ob.obbo.bo...", "...oo.oooo.oo...", "...o..o..o..o...", "................", "................"], "palette": {".": null, "o": [32, 32, 42], "k": [20, 20, 24], "W": [245, 245, 245], "R": [210, 50, 50], "Y": [245, 210, 60], "b": [150, 100, 60], "f": [240, 205, 170], "a": [180, 180, 190]}}, "capricorn": {"animal": "Sea-goat", "face": "R", "grid": ["................", "ohh.............", ".ohho...........", "..obbbbbo.......", ".obbbbbbbo......", ".obkbbbbbo......", ".obbbbRbbo..ottt", "..obbbbbbottto..", "...obbbbbttto...", "...obbbbbottto..", "..obbbbbbo..ottt", "..ob.obbo.......", "..oo.oooo.......", "..o...o.........", "................", "................"], "palette": {".": null, "o": [32, 32, 42], "k": [20, 20, 24], "W": [245, 245, 245], "R": [210, 50, 50], "Y": [245, 210, 60], "b": [170, 160, 150], "h": [225, 225, 225], "t": [70, 150, 170]}}, "aquarius": {"animal": "Water-bearer", "face": "F", "grid": ["................", ".....orro.......", "....offffo......", "....ofkfko......", "....offffo......", "...oouruuoo.....", "..or.ouuuo......", "..or.ouuuo.w....", "..or.ouuuo.w....", ".....ouuuo.ww...", "....orrrro.w....", "....or..ro.ww...", "....or..ro..w...", "....oo..oo..ww..", "................", "................"], "palette": {".": null, "o": [32, 32, 42], "k": [20, 20, 24], "W": [245, 245, 245], "R": [210, 50, 50], "Y": [245, 210, 60], "f": [240, 205, 170], "r": [120, 90, 60], "u": [90, 160, 210], "w": [110, 180, 230]}}, "pisces": {"animal": "Fish", "face": "F", "grid": ["................", "...ooo..........", "..offfoo........", ".offfffffo...oo.", "offkffffffoofgo.", "offfffffffffgfo.", ".offffffffffgo..", "..ofRffffffo....", "...ooofffffoo...", ".....offfffffo..", "....offfffffffo.", ".oo.offfffffkffo", "ofgoofffffffffo.", ".ofgooofffffffo.", "...oo..ooofffo..", "..........ooo..."], "palette": {".": null, "o": [32, 32, 42], "k": [20, 20, 24], "W": [245, 245, 245], "R": [210, 50, 50], "Y": [245, 210, 60], "f": [110, 170, 210], "g": [150, 200, 230]}}};
+const PEOPLE = [{"sign": "aries", "deep": 31, "meet": 14, "coffee": 4, "std": "FHIR", "level": 3}, {"sign": "aries", "deep": 20, "meet": 10, "coffee": 1, "std": "Prior Auth (X12 278)", "level": 3}, {"sign": "aries", "deep": 20, "meet": 18, "coffee": 3, "std": "FHIR", "level": 5}, {"sign": "pisces", "deep": 47, "meet": 11, "coffee": 2, "std": "HIPAA", "level": 2}, {"sign": "leo", "deep": 33, "meet": 12, "coffee": 2, "std": "Other / Misc Standard", "level": 2}, {"sign": "aries", "deep": 44, "meet": 22, "coffee": 2, "std": "ICD-10", "level": 5}, {"sign": "pisces", "deep": 11, "meet": 22, "coffee": 3, "std": "Episode Grouping", "level": 4}, {"sign": "pisces", "deep": 14, "meet": 18, "coffee": 3, "std": "HL7v2", "level": 2}, {"sign": "scorpio", "deep": 37, "meet": 12, "coffee": 4, "std": "Demographic / SOGI", "level": 5}, {"sign": "virgo", "deep": 36, "meet": 13, "coffee": 2, "std": "Claims Data (generic)", "level": 3}, {"sign": "taurus", "deep": 34, "meet": 13, "coffee": 2, "std": "FHIR", "level": 5}, {"sign": "virgo", "deep": 29, "meet": 9, "coffee": 2, "std": "Medicaid Data", "level": 4}, {"sign": "scorpio", "deep": 34, "meet": 18, "coffee": 3, "std": "X12 837", "level": 4}, {"sign": "cancer", "deep": 12, "meet": 17, "coffee": 4, "std": "OMOP", "level": 3}, {"sign": "capricorn", "deep": 20, "meet": 13, "coffee": 3, "std": "SDOH Data", "level": 4}, {"sign": "taurus", "deep": 42, "meet": 9, "coffee": 0, "std": "Undecided / 'All of them'", "level": 5}, {"sign": "sagittarius", "deep": 12, "meet": 16, "coffee": 2, "std": "Prior Auth (X12 278)", "level": 2}, {"sign": "taurus", "deep": 32, "meet": 5, "coffee": 3, "std": "FHIR", "level": 2}, {"sign": "pisces", "deep": 34, "meet": 15, "coffee": 2, "std": "DICOM", "level": 2}, {"sign": "aries", "deep": 30, "meet": 13, "coffee": 1, "std": "USCDI", "level": 3}, {"sign": "capricorn", "deep": 28, "meet": 17, "coffee": 4, "std": "ICD-10", "level": 4}, {"sign": "cancer", "deep": 46, "meet": 26, "coffee": 1, "std": "Undecided / 'All of them'", "level": 1}, {"sign": "libra", "deep": 12, "meet": 15, "coffee": 1, "std": "SDOH Data", "level": 2}, {"sign": "gemini", "deep": 28, "meet": 20, "coffee": 3, "std": "Claims Data (generic)", "level": 5}, {"sign": "gemini", "deep": 41, "meet": 9, "coffee": 4, "std": "HL7v2", "level": 3}, {"sign": "cancer", "deep": 22, "meet": 14, "coffee": 3, "std": "FHIR", "level": 2}, {"sign": "virgo", "deep": 30, "meet": 23, "coffee": 2, "std": "ICD-10", "level": 3}, {"sign": "aquarius", "deep": 45, "meet": 13, "coffee": 5, "std": "CPT / HCPCS", "level": 2}, {"sign": "libra", "deep": 45, "meet": 12, "coffee": 4, "std": "Clinical Notes", "level": 3}, {"sign": "aquarius", "deep": 37, "meet": 18, "coffee": 3, "std": "EDI 856", "level": 4}, {"sign": "capricorn", "deep": 31, "meet": 14, "coffee": 3, "std": "Provider Data / Directory", "level": 2}, {"sign": "scorpio", "deep": 23, "meet": 22, "coffee": 1, "std": "CPT / HCPCS", "level": 2}, {"sign": "scorpio", "deep": 27, "meet": 20, "coffee": 2, "std": "X12 270/271 Eligibility", "level": 4}, {"sign": "gemini", "deep": 41, "meet": 16, "coffee": 4, "std": "CPT / HCPCS", "level": 1}, {"sign": "taurus", "deep": 42, "meet": 8, "coffee": 4, "std": "ICD-10", "level": 2}, {"sign": "taurus", "deep": 27, "meet": 15, "coffee": 3, "std": "FHIR", "level": 2}, {"sign": "scorpio", "deep": 43, "meet": 25, "coffee": 2, "std": "Episode Grouping", "level": 3}, {"sign": "aries", "deep": 45, "meet": 13, "coffee": 2, "std": "Date / Time Standard", "level": 3}, {"sign": "aries", "deep": 17, "meet": 7, "coffee": 2, "std": "Price Transparency (MRF)", "level": 4}, {"sign": "capricorn", "deep": 47, "meet": 12, "coffee": 2, "std": "360X", "level": 3}, {"sign": "capricorn", "deep": 33, "meet": 7, "coffee": 2, "std": "Episode Grouping", "level": 2}, {"sign": "aries", "deep": 31, "meet": 19, "coffee": 3, "std": "X12 837", "level": 2}, {"sign": "taurus", "deep": 38, "meet": 20, "coffee": 2, "std": "Claims Data (generic)", "level": 2}, {"sign": "capricorn", "deep": 29, "meet": 8, "coffee": 2, "std": "Medicaid Data", "level": 3}, {"sign": "virgo", "deep": 28, "meet": 13, "coffee": 3, "std": "EHR Access / Epic", "level": 4}, {"sign": "taurus", "deep": 49, "meet": 14, "coffee": 0, "std": "Date / Time Standard", "level": 2}, {"sign": "taurus", "deep": 47, "meet": 20, "coffee": 5, "std": "C-CDA", "level": 1}, {"sign": "libra", "deep": 41, "meet": 7, "coffee": 2, "std": "OMOP", "level": 4}, {"sign": "pisces", "deep": 35, "meet": 5, "coffee": 3, "std": "Claims Data (generic)", "level": 5}, {"sign": "aquarius", "deep": 26, "meet": 19, "coffee": 12, "std": "Prior Auth (X12 278)", "level": 5}, {"sign": "taurus", "deep": 36, "meet": 12, "coffee": 2, "std": "CPT / HCPCS", "level": 5}, {"sign": "scorpio", "deep": 33, "meet": 17, "coffee": 2, "std": "Other / Misc Standard", "level": 2}, {"sign": "virgo", "deep": 25, "meet": 23, "coffee": 5, "std": "EHR Access / Epic", "level": 3}, {"sign": "pisces", "deep": 37, "meet": 8, "coffee": 3, "std": "Price Transparency (MRF)", "level": 5}, {"sign": "taurus", "deep": 25, "meet": 18, "coffee": 2, "std": "HIPAA", "level": 2}, {"sign": "libra", "deep": 27, "meet": 23, "coffee": 3, "std": "X12 835 Remittance", "level": 2}, {"sign": "cancer", "deep": 35, "meet": 19, "coffee": 2, "std": "X12 835 Remittance", "level": 2}, {"sign": "libra", "deep": 36, "meet": 9, "coffee": 1, "std": "FHIR", "level": 3}, {"sign": "sagittarius", "deep": 30, "meet": 19, "coffee": 3, "std": "Other / Misc Standard", "level": 2}, {"sign": "aquarius", "deep": 25, "meet": 12, "coffee": 4, "std": "Date / Time Standard", "level": 2}, {"sign": "sagittarius", "deep": 43, "meet": 20, "coffee": 0, "std": "FHIR", "level": 2}, {"sign": "aquarius", "deep": 65, "meet": 19, "coffee": 1, "std": "FHIR", "level": 3}, {"sign": "aquarius", "deep": 46, "meet": 20, "coffee": 2, "std": "Other / Misc Standard", "level": 2}, {"sign": "aquarius", "deep": 30, "meet": 8, "coffee": 0, "std": "X12 835 Remittance", "level": 2}, {"sign": "aquarius", "deep": 33, "meet": 10, "coffee": 3, "std": "SDOH Data", "level": 2}, {"sign": "libra", "deep": 44, "meet": 8, "coffee": 1, "std": "CPT / HCPCS", "level": 3}, {"sign": "scorpio", "deep": 42, "meet": 11, "coffee": 2, "std": "Appointment / Scheduling", "level": 3}, {"sign": "leo", "deep": 27, "meet": 11, "coffee": 2, "std": "ICD-10", "level": 2}, {"sign": "aquarius", "deep": 26, "meet": 5, "coffee": 2, "std": "Price Transparency (MRF)", "level": 4}, {"sign": "capricorn", "deep": 56, "meet": 14, "coffee": 4, "std": "X12 837", "level": 2}, {"sign": "sagittarius", "deep": 47, "meet": 24, "coffee": 3, "std": "Prior Auth (X12 278)", "level": 4}, {"sign": "taurus", "deep": 16, "meet": 14, "coffee": 2, "std": "Episode Grouping", "level": 2}, {"sign": "pisces", "deep": 62, "meet": 11, "coffee": 1, "std": "X12 835 Remittance", "level": 5}, {"sign": "pisces", "deep": 30, "meet": 20, "coffee": 1, "std": "X12 835 Remittance", "level": 4}, {"sign": "pisces", "deep": 25, "meet": 9, "coffee": 0, "std": "Demographic / SOGI", "level": 2}, {"sign": "cancer", "deep": 33, "meet": 6, "coffee": 5, "std": "FHIR", "level": 2}, {"sign": "taurus", "deep": 18, "meet": 14, "coffee": 4, "std": "CPT / HCPCS", "level": 4}, {"sign": "scorpio", "deep": 35, "meet": 11, "coffee": 0, "std": "Clinical Notes", "level": 4}, {"sign": "scorpio", "deep": 57, "meet": 17, "coffee": 1, "std": "C-CDA", "level": 5}, {"sign": "cancer", "deep": 39, "meet": 13, "coffee": 5, "std": "Price Transparency (MRF)", "level": 5}, {"sign": "pisces", "deep": 34, "meet": 4, "coffee": 2, "std": "HL7 (general)", "level": 3}, {"sign": "scorpio", "deep": 27, "meet": 16, "coffee": 2, "std": "OMOP", "level": 3}, {"sign": "cancer", "deep": 36, "meet": 16, "coffee": 0, "std": "Price Transparency (MRF)", "level": 3}, {"sign": "taurus", "deep": 31, "meet": 12, "coffee": 1, "std": "EHR Access / Epic", "level": 5}, {"sign": "capricorn", "deep": 10, "meet": 9, "coffee": 2, "std": "Clinical Notes", "level": 2}, {"sign": "gemini", "deep": 42, "meet": 55, "coffee": 5, "std": "Other / Misc Standard", "level": 2}, {"sign": "sagittarius", "deep": 43, "meet": 14, "coffee": 2, "std": "NPPES / NPI", "level": 4}, {"sign": "libra", "deep": 31, "meet": 20, "coffee": 3, "std": "CPT / HCPCS", "level": 4}, {"sign": "libra", "deep": 32, "meet": 14, "coffee": 4, "std": "Prior Auth (X12 278)", "level": 3}, {"sign": "taurus", "deep": 49, "meet": 28, "coffee": 3, "std": "Risk Adjustment (HCC)", "level": 4}, {"sign": "scorpio", "deep": 50, "meet": 11, "coffee": 3, "std": "Appointment / Scheduling", "level": 1}, {"sign": "cancer", "deep": 23, "meet": 15, "coffee": 3, "std": "Patient Identity", "level": 2}, {"sign": "virgo", "deep": 12, "meet": 16, "coffee": 3, "std": "Appointment / Scheduling", "level": 5}, {"sign": "scorpio", "deep": 47, "meet": 7, "coffee": 4, "std": "Other / Misc Standard", "level": 4}, {"sign": "taurus", "deep": 55, "meet": 6, "coffee": 0, "std": "ICD-10", "level": 4}, {"sign": "aquarius", "deep": 16, "meet": 17, "coffee": 3, "std": "ICD-10", "level": 3}, {"sign": "scorpio", "deep": 29, "meet": 24, "coffee": 1, "std": "EHR Access / Epic", "level": 2}];
+const BOSS_ART = {"FHIR": [".......o........", "......oeo.......", ".....oPfPo......", ".....oPffo......", "....oPffEfo.....", "....oPfEEffo....", "...oPffEEffo....", "...oPfEEbEffo...", "..oPffEbbEffo...", "..oPfEEbbEffo...", "..oPffEEEEffo...", "..oPfffffffo....", "...oPffffffo....", "....oPfffPo.....", "......ooo.......", "................"], "ICD-10": ["....oooooo......", "...oSSSSSSo.....", "..oSSSSSSSSo....", "..oSSSSSSSSo....", "..oSoeoSeoSo....", "..oSSoSSoSSo....", "..oSSSSSSSSo....", "..oSSSrrSSSo....", "..oSSSSSSSSo....", "...oSSSSSSo.....", "...obSbSbSo.....", "...obSbSbSo.....", "...obSbSbSo.....", "....oooooo......", "................", "................"], "CPT / HCPCS": [".....oooo.......", "...ooGGGGoo.....", "..oGGGGGGGGo....", ".oGGGgGgGGGo....", ".oGGGoGoGGGo....", ".oGGgoGooGGo....", ".oGGGoGoGGGo....", ".oGGGoGoGGGo....", ".oGGgooGoGGo....", ".oGGGoGoGGGo....", ".oGGGGGGGGGo....", "..oGGGGGGGGo....", "...ooGGGGoo.....", ".....oooo.......", "................", "................"], "Claims Data (generic)": ["..ooooooooo.....", ".obbbbbbbbbo....", ".obKbbKbbbbo....", ".obbbbbbbKbo....", ".obbKbbbbbbo....", "oobbbbbKbbboo...", "obbbbbbbbbbbo...", "obKbbbbKbbSbo...", "obbbbbbbbbbbo...", "obbbKbbbbbbbo...", "obbbbbbbKbbbo...", "obbbbbbbbbbbo...", ".obssssssssbo...", "..osssssssso....", "...ooooooooo....", "................"], "Prior Auth (X12 278)": ["..oooooooooo....", ".oKKKKKKKKKKo...", ".oKsKsKsKsKKo...", ".oKKKKKKKKKKo...", ".oKsKsKsKsKKo...", ".orrrrrrrrrro...", ".orRRRRRRRRro...", ".orrrrrrrrrro...", ".oKsKgGgKsKKo...", ".oKsKGEGKsKKo...", ".oKsKgGgKsKKo...", ".oKKKKKKKKKKo...", ".oKsKsKsKsKKo...", ".oKKKKKKKKKKo...", "..oooooooooo....", "................"], "Price Transparency (MRF)": [".....oo.........", "....oggo........", "...ogbbgo.......", "...obbbbo.......", "..oggbbggo......", ".ogGGGGGGgo.....", ".oGGGgGgGGo.....", "oGGGGoGoGGGo....", "oGGGgoGooGGo....", "oGGGGoGoGGGo....", "oGGGgooGoGGo....", "oGGGGoGoGGGo....", ".oGGGGGGGGo.....", "..ogGGGGgo......", "...oooooo.......", "................"], "X12 835 Remittance": ["..oooooooooo....", ".oSSSSSSSSSSo...", ".oSsSSSSSSsSo...", ".oSSeSSSSeSSo...", ".oSSSSSSSSSSo...", ".oSSSoGGoSSSo...", ".oSSoGEGoSSSo...", ".oSSoGEGoSSSo...", ".oSSSoGGoSSSo...", ".oSSSSSSSSSSo...", ".oSsSSSSSSsSo...", ".oSSSSSSSSSSo...", ".oSSSSSSSSSSo...", "..oooooooooo....", "................", "................"], "X12 837": ["..oooooooooo....", ".oSSSSSSSSSSo...", ".oSsSSSSSSsSo...", ".oSSeSSSSeSSo...", ".oSSSSSrSSSSo...", ".oSSSSrrSSSSo...", ".oSSSrrrSSSSo...", ".oSSrrrSSSSSo...", ".oSSrrSSSSSSo...", ".oSSSrSSSSSSo...", ".oSsSSSSSSsSo...", ".oSSSSSSSSSSo...", ".oSSSSSSSSSSo...", "..oooooooooo....", "................", "................"], "X12 834": ["..oooooooooo....", ".oSSSSSSSSSSo...", ".oSsSSSSSSsSo...", ".oSSeSSSSeSSo...", ".oSSSSnnSSSSo...", ".oSSSSnnSSSSo...", ".oSSSnnnnSSSo...", ".oSSnnnnnnSSo...", ".oSSSnnnnSSSo...", ".oSSSnSSnSSSo...", ".oSsSnSSnSsSo...", ".oSSSSSSSSSSo...", ".oSSSSSSSSSSo...", "..oooooooooo....", "................", "................"], "X12 270/271 Eligibility": ["..oooooooooo....", ".oSSSSSSSSSSo...", ".oSsSSSSSSsSo...", ".oSSeSSSSeSSo...", ".oSSSSSSScSo....", ".oSSSSSSScSSo...", ".oSScSSScSSSo...", ".oSScScScSSSo...", ".oSSScccSSSSo...", ".oSSSScSSSSSo...", ".oSsSSSSSSsSo...", ".oSSSSSSSSSSo...", ".oSSSSSSSSSSo...", "..oooooooooo....", "................", "................"], "EDI 856": ["................", "..ooooooooooo...", ".oggggggggggo...", ".ogKgggggKggo...", ".oggoggggoggo...", ".oggggggggggo...", ".oggggEgggGgo...", ".oggggEgggGgo...", ".oggggGgggGgo...", ".oggoggggoggo...", ".ogKgggggKggo...", ".oggggggggggo...", ".oggggggggggo...", "..ooooooooooo...", "................", "................"], "Episode Grouping": ["................", "..ooo...........", ".oPPPo..........", ".oPoPo..........", ".oPoPooo........", ".oPPPPPPo.......", "..oooPoPo.......", ".....oPoPooo....", ".....oPPPPPPo...", "......oooPoPo...", ".........oPoPo..", ".........oPPPo..", "..........ooo...", "................", "................", "................"], "EHR Access / Epic": ["..ooooooooooo...", ".okkkkkkkkkkko..", ".okccccccccko...", ".okcKcccKccko...", ".okccccccccko...", ".okccoccoccko...", ".okccccccccko...", ".okcoccccocko...", ".okccccccccko...", ".okkkkkkkkkko...", "..oookKKkooo....", "....okKKko......", "...okKKKKko.....", "..ooooooooo.....", "................", "................"], "Clinical Notes": [".............oo.", "..ooooooooo.obo.", ".obbbbbbbo.obo..", ".obKKbbbo.obo...", ".obbbbbo.obo....", ".obKKbbobo......", ".obbbbobbo......", ".obKKKbbbo......", ".obbbbbbbo......", ".obKKbbKbo......", ".obbbbbbbo......", ".obKKKbbbo......", ".obbbbbbbo......", "..ooooooooo.....", "................", "................"], "SDOH Data": [".......o........", "......oro.......", ".....orRro......", "....orRRRro.....", "...orRRRRRro....", "..orRRRRRRRro...", ".orRRRRRRRRRo...", "oooRRRRRRRRRooo.", ".oKRRRReRRRKo...", ".oKRReeeRRRKo...", ".oKRRReRRRRKo...", ".oKRRRRRRbRKo...", ".oKRRbRRRbRKo...", ".oKKKKKKKKKKo...", "..oooooooooo....", "................"], "OMOP": ["..ooooooooo.....", ".owwwwwwwwwo....", ".owKwwwwwKwo....", ".owwwwwwwwwo....", "..owwwwwwwo.....", ".owwwwwwwwwo....", ".owwoeoeowwo....", ".owwwwwwwwwo....", "..owwwwwwwo.....", ".owwwwwwwwwo....", ".owwwwwwwwwo....", ".owwwwwwwwwo....", "..owwwwwwwo.....", "...ooooooo......", "................", "................"], "HIPAA": [".....oooo.......", "....oKKKKo......", "...oKoooKo......", "...oKo..oKo.....", "..oKo....oKo....", ".oggggggggggo...", ".ogGGGGGGGGgo...", ".ogGGGoGGGGgo...", ".ogGGoeoGGGgo...", ".ogGGoeoGGGgo...", ".ogGGGoGGGGgo...", ".ogGGGGGGGGgo...", ".oggggggggggo...", "..oooooooooo....", "................", "................"], "HL7v2": ["................", ".o.o.o.o.o.o.o..", ".o.o.o.o.o.o.o..", ".oeo.oeo.oeo....", ".o.o.o.o.o.o.o..", ".o.o.o.o.o.o.o..", "ooKooKooKooKoo..", ".o.o.o.o.o.o.o..", ".o.o.o.o.o.o.o..", ".oRo.oRo.oRo....", ".o.o.o.o.o.o.o..", ".o.o.o.o.o.o.o..", "ooKooKooKooKoo..", ".o.o.o.o.o.o.o..", ".o.o.o.o.o.o.o..", "................"], "HL7 (general)": ["................", ".o.o.o.o.o.o.o..", ".owo.owo.owo....", ".o.o.o.o.o.o.o..", "ooKooKooKooKoo..", ".o.o.o.o.o.o.o..", ".oeo.oeo.oeo....", ".o.o.o.o.o.o.o..", "ooKooKooKooKoo..", ".o.o.o.o.o.o.o..", ".owo.owo.owo....", ".o.o.o.o.o.o.o..", "ooKooKooKooKoo..", ".o.o.o.o.o.o.o..", ".o.o.o.o.o.o.o..", "................"], "Demographic / SOGI": ["....oo....oo....", "...oPo....oPo...", "...oPo...oPPo...", "....oo..oPo.....", "...oPPPPPo......", "..oPPooPPPo.....", "..oPoeePoPo.....", "..oPoeePoPo.....", "..oPPooPPPo.....", "...oPPPPPo......", "....oPoPo.......", "...oPo.oPo......", "..oPPo.oPPo.....", "..ooo...ooo.....", "................", "................"], "Medicaid Data": [".......o........", "......oGo.......", ".....oGGGo......", "...ooGGGGGoo....", "..oSSSSSSSSSo...", ".oSSSSSSSSSSSo..", "oooooooooooooo..", "oSoSoSoSoSoSSo..", "oSoSoSoSoSoSSo..", "oSoSoeSeoSoSSo..", "oSoSoSoSoSoSSo..", "oSoSoSoSoSoSSo..", "oooooooooooooo..", "oSSSSSSSSSSSSo..", "oooooooooooooo..", "................"], "C-CDA": ["..oooooooooo....", ".obbbbbbboKo....", ".obbbbbbboKo....", ".obbbbbbbbbo....", ".obKKKKbbbbo....", ".obbbbbbbbbo....", ".obKKKKKbbbo....", ".obbbbbbbbbo....", ".obKKKbbKbbo....", ".obbbbbbbbbo....", ".obeKKKKKbbo....", ".obbbbbbbbbo....", ".obKKbbKKbbo....", ".obbbbbbbbbo....", "..oooooooooo....", "................"], "DICOM": ["................", "...oooooooo.....", ".ooKKKKKKKKoo...", "oKKbbbbbbbbKKo..", "oKbbbcccbbbbKo..", "oKbbceeecbbbKo..", "oKbbceoecbbbKo..", "oKbbceeecbbbKo..", "oKbbbcccbbbbKo..", "oKKbbbbbbbbKKo..", ".ooKKKKKKKKoo...", "...oooooooo.....", "................", "................", "................", "................"], "USCDI": [".....oooo.......", "....oKKKKo......", "..ooooooooo.....", ".obbbbbbbbbo....", ".obnbKKKbbbo....", ".obbbbbbbbbo....", ".obnbKKKKbbo....", ".obbbbbbbbbo....", ".obnbKKKbbbo....", ".obbbbbbbbbo....", ".obnbKKKKbbo....", ".obbbbbbbbbo....", ".obebKKbbbbo....", ".obbbbbbbbbo....", "..ooooooooo.....", "................"], "Provider Data / Directory": [".....oooo.......", "...ooRRRRoo.....", "..oRRRRRRRRo....", ".oRRRbbbbRRRo...", ".oRRbbeebbRRo...", ".oRRbeeeeb RRo..", ".oRRbbeebbRRo...", ".oRRRbbbbRRRo...", "..oRRRRRRRRo....", "..oRRRRRRRRo....", "...oRRRRRRo.....", "....oRRRRo......", ".....oRRo.......", "......oo........", "................", "................"], "Appointment / Scheduling": ["..o.o....o.o....", "..o.o....o.o....", ".ooooooooooo....", ".orrrrrrrrro....", ".obbbbbbbbbo....", ".obKbKbKbKbo....", ".obbbbbbbbbo....", ".obKbReKbKbo....", ".obbbeebbbbo....", ".obKbReKbKbo....", ".obbbbbbbbbo....", ".obKbKbKbKbo....", ".obbbbbbbbbo....", "..ooooooooo.....", "................", "................"], "Date / Time Standard": [".....oooo.......", "...ooSSSSoo.....", "..oSSSSSSSSo....", ".oSSSbSbSSSSo...", ".oSSSSbSSSSSo...", ".oSbSSbSSSbSo...", ".oSSSSbSSSSSo...", ".oSSSSboeSSSo...", ".oSSSSbeeoSSo...", ".oSbSSSSSSbSo...", ".oSSSSSSSSSSo...", ".oSSSbSbSSSSo...", "..oSSSSSSSSo....", "...ooSSSSoo.....", ".....oooo.......", "................"], "Risk Adjustment (HCC)": ["..ooooooooo.....", ".oPPPPPPPPPo....", ".oPbPPPPPbPo....", ".oPPPPPPPPPo....", ".oPPPPbPPPPo....", ".oPPPPPPPPPo....", ".oPbPPPPPbPo....", ".oPPPPPPPPPo....", ".oPPePPPePPo....", ".oPPPPPPPPPo....", ".oPbPPbPPbPo....", ".oPPPPPPPPPo....", ".oPPPPPPPPPo....", "..ooooooooo.....", "................", "................"], "Patient Identity": ["..ooooooooooo...", ".oKKKKKKKKKKKo..", ".oKSSSKbbbbbKo..", ".oKSeSKbKKbbKo..", ".oKSSSKbbbbbKo..", ".oKSSSKbKKbbKo..", ".oKbbbKbbbbbKo..", ".oKbKbKbKKbbKo..", ".oKbbbKbbbbbKo..", ".oKKKKKKKKKKKo..", "..ooooooooooo...", "................", "................", "................", "................", "................"], "NPPES / NPI": [".....oooo.......", "....oggg\u0433\u043e......", "...oggGGggo.....", "..oggGEGggo.....", "..ogGEEEGgo.....", ".ogGEEbEEGgo....", ".ogGEbbbEGgo....", ".ogGEEbEEGgo....", "..ogGEEEGgo.....", "..oggGEGggo.....", "...oggGggo......", "...ogo..ogo.....", "..ogo....ogo....", "..oo......oo....", "................", "................"], "360X": ["....oooooo......", "..ooRRRRRRoo....", ".oRRoooooRRo....", ".oRoo...ooRRo...", "oRo.......oRRo..", "oRo........oRo..", "oRo....oeo.oRo..", "oRo...oeeeooRo..", "oRo....oeo.oRo..", "oRo........oRo..", ".oRo......oRRo..", ".oRRoo..ooRRo...", "..oRRRRRRRRo....", "...ooRRRRoo.....", "................", "................"], "Undecided / 'All of them'": [".....oooo.......", "...ooRRRRoo.....", "..oRRbbbbRRo....", "..oRRbooRRRo....", "..oooo.oRRRo....", ".......oRRRo....", "......oRRRo.....", ".....oRRRo......", ".....oRRo.......", ".....oRo........", ".....ooo........", "................", ".....ooo........", ".....oeo........", ".....ooo........", "................"], "Other / Misc Standard": ["..ooooooooooo...", ".oKKKKKKKKKKKo..", ".oKReKKKKKeRKo..", ".oKKKKKKKKKKKo..", "ooooooooooooooo.", "oSGSGSGSGSGSGSo.", "oSGSGSGSGSGSGSo.", "ooooooEoooooooo.", "oKKKKoEEoKKKKKo.", "oKKKKKoKKKKKKKo.", "oKKbKKKKKbKKKKo.", "oKKKKKbKKKKKKKo.", "oKKKKKKKKKKKKKo.", ".ooooooooooooo..", "................", "................"]};
+const BOSS_PAL = {".": null, "o": [10, 10, 16], "K": [30, 20, 34], "k": [62, 47, 58], "s": [138, 125, 110], "S": [205, 191, 174], "b": [236, 227, 208], "r": [150, 28, 42], "R": [226, 67, 79], "g": [176, 132, 36], "G": [245, 210, 90], "p": [97, 58, 150], "P": [164, 116, 216], "c": [90, 208, 224], "n": [74, 178, 110], "w": [84, 162, 214], "f": [240, 138, 60], "e": [255, 60, 60], "E": [255, 214, 80]};
+
+const cv = document.getElementById('field'), ctx = cv.getContext('2d');
+const hitsEl = document.getElementById('hits');
+const SCALE = 3, CELL = 16*SCALE;
+const HEAD = 132;                      // header+marquee height reserved at top
+function resize(){ cv.width = innerWidth; cv.height = innerHeight; layout(); }
+
+// ---- prerender zodiac fighters ---------------------------------------------
+const sheet = {};
+for (const [sign, a] of Object.entries(ARCH)) {
+  const c = document.createElement('canvas'); c.width = CELL; c.height = CELL;
+  const x = c.getContext('2d');
+  a.grid.forEach((row, yy) => [...row].forEach((ch, xx) => {
+    const col = a.palette[ch];
+    if (col) { x.fillStyle = `rgb(${col[0]},${col[1]},${col[2]})`;
+      x.fillRect(xx*SCALE, yy*SCALE, SCALE, SCALE); }
+  }));
+  sheet[sign] = c;
+}
+
+// ---- prerender boss emblems (normal + white hit-mask) ----------------------
+const BPX = 5;
+function renderEmblem(grid, white){
+  const c = document.createElement('canvas'); c.width = 16*BPX; c.height = 16*BPX;
+  const x = c.getContext('2d');
+  grid.forEach((row, yy) => [...row].forEach((ch, xx) => {
+    const col = BOSS_PAL[ch]; if (!col) return;
+    x.fillStyle = white ? '#ffffff' : `rgb(${col[0]},${col[1]},${col[2]})`;
+    x.fillRect(xx*BPX, yy*BPX, BPX, BPX);
+  }));
+  return c;
+}
+const bossSheet = {};
+for (const [label, grid] of Object.entries(BOSS_ART))
+  bossSheet[label] = { img: renderEmblem(grid,false), white: renderEmblem(grid,true) };
+
+// ---- helpers ---------------------------------------------------------------
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+const meanDeep = PEOPLE.reduce((s,p)=>s+p.deep,0)/PEOPLE.length;
+const meets = PEOPLE.map(p=>p.meet);
+const meetMin = Math.min(...meets), meetMax = Math.max(...meets);
+
+// kitsch pastel frame palettes
+const PASTEL = ['#ffd1e8','#d6ffd1','#d1ecff','#fff6b0','#e9d1ff','#ffe0c2','#c2fff0','#ffd1c2','#e0ffb0','#f0c2ff'];
+const MAT    = ['#ff3399','#33cc44','#3399ff','#ffcc00','#9933ff','#ff7722','#11ccaa','#ff4444','#88cc11','#cc33ff'];
+
+// ---- bosses + frame layout -------------------------------------------------
+const STDS = [...new Set(PEOPLE.map(p=>p.std))];
+const bossIndex = Object.fromEntries(STDS.map((s,i)=>[s,i]));
+const COLS = 7, ROWS = Math.ceil(STDS.length/COLS);
+// seeded shuffle of grid slots so big crowds aren't clustered
+const slots = [...Array(COLS*ROWS).keys()];
+{ const sr = mulberry32(7); for (let i=slots.length-1;i>0;i--){ const j=Math.floor(sr()*(i+1)); [slots[i],slots[j]]=[slots[j],slots[i]]; } }
+
+const BOSSES = STDS.map((label,i)=>{
+  const r = mulberry32((i*2246822519 + 1013904223)>>>0);
+  const count = PEOPLE.filter(p=>p.std===label).length;
+  return { label, count, hue: Math.floor(i*360/STDS.length),
+    pastel: PASTEL[i%PASTEL.length], mat: MAT[(i*3)%MAT.length],
+    rot: (r()-0.5)*0.17, jx: r(), jy: r(), cellIdx: slots[i],
+    flash:0, shake:0, cx:0, cy:0, w:0, h:0, cell:3, fighters:[] };
+});
+
+function layout(){
+  const sx = cv.width/COLS, sy = (cv.height-HEAD)/ROWS;
+  for (const b of BOSSES){
+    const gx = b.cellIdx % COLS, gy = Math.floor(b.cellIdx / COLS);
+    const pop = 0.82 + Math.min(b.count,12)/12 * 0.55;
+    b.w = sx*1.72*pop; b.h = sy*1.74*pop;
+    b.cx = sx*(gx+0.5) + (b.jx-0.5)*sx*0.5;
+    b.cy = HEAD + sy*(gy+0.5) + (b.jy-0.5)*sy*0.45;
+    b.cell = Math.max(2.3, Math.min(b.w, b.h)*0.36/16);
+  }
+}
+
+// ---- fighters (one per person, living inside their boss's frame) -----------
+let totalHits = 0;
+for (const [i,p] of PEOPLE.entries()){
+  const rng = mulberry32((i*2654435761)>>>0);
+  const T = clamp(60 / (p.deep/meanDeep || 1), 18, 150);
+  const mn = (p.meet - meetMin)/((meetMax-meetMin)||1);
+  const speed = lerp(210, 40, clamp(mn,0,1));
+  const f = {
+    sign: p.sign, rng, T, speed, coffee: p.coffee,
+    alpha: 0.22 + (p.level-1)/4 * 0.78,
+    edge: Math.floor(rng()*4), frac: rng(), phase: rng()*6.28,
+    state:'idle', t:0, nextAt: rng()*T,
+    lx:0, ly:0, vx:0, vy:0, sx0:0, sy0:0,
+  };
+  BOSSES[bossIndex[p.std]].fighters.push(f);
+}
+
+// fighter home: a point just beyond a chosen frame edge (frame-local coords)
+function homeLocal(f, hw, hh){
+  const m = 30;
+  switch(f.edge){
+    case 0: return { x: lerp(-hw,hw,f.frac), y: -hh - m };   // top
+    case 1: return { x: hw + m, y: lerp(-hh,hh,f.frac) };    // right
+    case 2: return { x: lerp(-hw,hw,f.frac), y: hh + m };    // bottom
+    default:return { x: -hw - m, y: lerp(-hh,hh,f.frac) };   // left
+  }
+}
+
+// ---- main loop -------------------------------------------------------------
+let last = performance.now();
+function frame(now){
+  const dt = Math.min(0.05, (now-last)/1000); last = now;
+  const clock = now/1000;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  // loud "wallpaper" behind the frames
+  ctx.fillStyle = '#2a004d'; ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.globalAlpha = 0.12;
+  for (let y=0;y<cv.height;y+=24){ for (let x=0;x<cv.width;x+=24){
+    ctx.fillStyle = ((x+y)/24)%2 ? '#ff00aa' : '#00e5ff';
+    ctx.fillRect(x,y,12,12);
+  }}
+  ctx.globalAlpha = 1;
+
+  for (const b of BOSSES){
+    b.flash = Math.max(0, b.flash - dt*4);
+    b.shake = Math.max(0, b.shake - dt*6);
+    drawFrame(b, clock, dt);
+  }
+  hitsEl.textContent = totalHits.toLocaleString();
+  requestAnimationFrame(frame);
+}
+
+function drawFrame(b, clock, dt){
+  const hw = b.w/2, hh = b.h/2;
+  ctx.save();
+  ctx.translate(b.cx, b.cy); ctx.rotate(b.rot);
+  // drop shadow plate ("hung on the wall")
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 16;
+  ctx.shadowOffsetX = 5; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = b.mat; ctx.fillRect(-hw-7,-hh-7, b.w+14, b.h+14);   // frame mat
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = b.pastel; ctx.fillRect(-hw,-hh, b.w, b.h);          // pastel pane
+
+  // ---- clipped arena: boss + its fighters ----
+  ctx.save();
+  ctx.beginPath(); ctx.rect(-hw,-hh, b.w, b.h); ctx.clip();
+  drawBossLocal(b, clock);
+  const reach = b.cell*16*0.42 + 8;
+  for (const f of b.fighters) stepFighter(f, b, dt, clock, hw, hh, reach);
+  ctx.restore();
+
+  // ---- frame chrome on top (not clipped) ----
+  ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.strokeRect(-hw,-hh,b.w,b.h);
+  ctx.fillStyle = b.mat; ctx.fillRect(-hw,-hh, b.w, 17);              // title bar
+  ctx.fillStyle = '#10101a';
+  ctx.font = 'bold 11px "Comic Sans MS",cursive'; ctx.textAlign='center';
+  ctx.fillText(b.label + '  ×' + b.count, 0, -hh+13);
+  // little "nail" at top
+  ctx.fillStyle='#bbb'; ctx.beginPath(); ctx.arc(0,-hh-7,3,0,6.28); ctx.fill();
+  ctx.restore();
+}
+
+function drawBossLocal(b, clock){
+  const W = 16*b.cell;
+  const bob = Math.sin(clock*2 + b.cx*0.01)*2.5;
+  const sh = b.shake*6;
+  const cx = (Math.random()-0.5)*sh, cy = bob + (Math.random()-0.5)*sh;
+  // halo
+  const g = ctx.createRadialGradient(cx,cy,0,cx,cy,W*0.85);
+  const pulse = 0.22 + 0.12*Math.sin(clock*4 + b.hue) + b.flash*0.4;
+  g.addColorStop(0, `hsla(${b.hue},80%,55%,${pulse.toFixed(3)})`);
+  g.addColorStop(1, 'hsla(0,0%,0%,0)');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,W*0.85,0,6.28); ctx.fill();
+  const art = bossSheet[b.label];
+  const dx = cx-W/2, dy = cy-W/2;
+  ctx.imageSmoothingEnabled = false;
+  if (art){
+    ctx.drawImage(art.img, dx,dy,W,W);
+    if (b.flash>0){ ctx.globalAlpha=Math.min(1,b.flash); ctx.drawImage(art.white,dx,dy,W,W); ctx.globalAlpha=1; }
+  } else { ctx.fillStyle=`hsl(${b.hue},60%,52%)`; ctx.beginPath(); ctx.arc(cx,cy,W*0.4,0,6.28); ctx.fill(); }
+}
+
+function stepFighter(f, b, dt, clock, hw, hh, reach){
+  const home = homeLocal(f, hw, hh);
+  switch(f.state){
+    case 'idle':
+      f.lx = home.x; f.ly = home.y;
+      if (clock >= f.nextAt) f.state = 'charge';
+      break;
+    case 'charge': {
+      const d = Math.hypot(f.lx, f.ly) || 1;
+      f.lx -= f.lx/d * f.speed * dt; f.ly -= f.ly/d * f.speed * dt;
+      if (d < reach){ f.state='strike'; f.t=0.18; totalHits++; b.flash=1; b.shake=1; }
+      break; }
+    case 'strike':
+      f.t -= dt;
+      if (f.t<=0){ f.state='recoil'; f.t=0.4;
+        const d=Math.hypot(f.lx,f.ly)||1; f.vx=f.lx/d*300; f.vy=f.ly/d*300; }
+      break;
+    case 'recoil':
+      f.lx += f.vx*dt; f.ly += f.vy*dt; f.vx*=0.88; f.vy*=0.88; f.t-=dt;
+      if (f.t<=0){ f.state='return'; f.t=0.5; f.sx0=f.lx; f.sy0=f.ly; }
+      break;
+    case 'return': {
+      f.t-=dt; const k=clamp(1-f.t/0.5,0,1);
+      f.lx = lerp(f.sx0, home.x, k); f.ly = lerp(f.sy0, home.y, k);
+      if (f.t<=0){ f.state='idle'; f.nextAt = clock + f.T; }
+      break; }
+  }
+  drawFighter(f, clock);
+}
+
+function drawFighter(f, clock){
+  const j = f.coffee * 0.9;
+  const jx = (f.rng()-0.5)*j*2 + Math.sin(clock*22+f.phase)*j*0.4;
+  const jy = (f.rng()-0.5)*j*2 + Math.cos(clock*19+f.phase)*j*0.4;
+  const striking = f.state==='strike';
+  const s = striking ? 1.25 : 1;
+  const w = CELL*s;
+  ctx.globalAlpha = f.alpha;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(sheet[f.sign], f.lx+jx-w/2, f.ly+jy-w/2, w, w);
+  ctx.globalAlpha = 1;
+  if (striking){
+    ctx.strokeStyle='#fff200'; ctx.lineWidth=2;
+    for(let k=0;k<6;k++){ const a=k/6*6.28; ctx.beginPath();
+      ctx.moveTo(f.lx+jx,f.ly+jy); ctx.lineTo(f.lx+jx+Math.cos(a)*13,f.ly+jy+Math.sin(a)*13); ctx.stroke(); }
+  }
+}
+
+resize(); addEventListener('resize', resize);
+requestAnimationFrame(frame);
+</script></body></html>

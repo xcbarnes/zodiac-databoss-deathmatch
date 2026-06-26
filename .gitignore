@@ -1,0 +1,7 @@
+# raw source data — contains real free-text essays; do NOT publish
+orig.csv
+Copy of *.xlsx
+*.xlsx
+# local tooling
+.venv/
+__pycache__/
